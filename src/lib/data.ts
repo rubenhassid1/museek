@@ -1,6 +1,6 @@
-import { Musician, Genre } from "./types";
+// Shared constants used across the platform
 
-export const genres: Genre[] = [
+export const genres = [
   "Jazz",
   "Rock",
   "Classical",
@@ -13,7 +13,7 @@ export const genres: Genre[] = [
   "Folk",
   "Blues",
   "Reggae",
-];
+] as const;
 
 export const eventTypes = [
   "Wedding",
@@ -26,538 +26,44 @@ export const eventTypes = [
   "Gala",
   "Bar/Club Night",
   "Memorial",
-];
+] as const;
 
-export const musicians: Musician[] = [
+export const equipmentOptions = [
+  "PA System",
+  "Stage Lighting",
+  "Wireless Mics",
+  "Backline",
+  "Fog Machine",
+  "Monitors",
+  "Mixing Desk",
+  "LED Lighting",
+  "Laser Effects",
+  "DJ Controller",
+  "Amplifiers",
+  "Music Stands",
+] as const;
+
+export const cancellationPolicies = [
   {
-    id: "1",
-    name: "Marcus Rivera Jazz Quartet",
-    slug: "marcus-rivera-jazz-quartet",
-    genre: "Jazz",
-    subGenres: ["Smooth Jazz", "Bebop", "Latin Jazz"],
-    tagline: "Timeless jazz for unforgettable evenings",
-    bio: "With over 15 years of performing at New York's finest venues, the Marcus Rivera Jazz Quartet brings sophistication and soul to every event. From intimate cocktail hours to grand ballroom galas, we craft the perfect musical atmosphere. Our repertoire spans classic standards to contemporary jazz, always tailored to your vision.",
-    location: "New York, NY",
-    pricePerHour: 350,
-    rating: 4.97,
-    reviewCount: 234,
-    images: [
-      "https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&h=600&fit=crop",
-    ],
-    profileImage: "https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=400&h=400&fit=crop",
-    isSuperMusician: true,
-    responseTime: "Within 1 hour",
-    languages: ["English", "Spanish"],
-    equipment: ["Full PA System", "Stage Lighting", "Wireless Mics"],
-    eventTypes: ["Wedding", "Corporate Event", "Cocktail Hour", "Gala", "Private Dinner"],
-    reviews: [
-      {
-        id: "r1",
-        author: "Sarah Chen",
-        authorImage: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
-        date: "February 2026",
-        rating: 5,
-        comment: "Marcus and his quartet were absolutely incredible at our wedding! They read the room perfectly and had everyone on the dance floor. The cocktail hour set was pure elegance.",
-        eventType: "Wedding",
-      },
-      {
-        id: "r2",
-        author: "David Park",
-        authorImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
-        date: "January 2026",
-        rating: 5,
-        comment: "Hired them for our annual corporate gala. Professional from start to finish. Their ability to transition from background dinner music to upbeat dance sets was seamless.",
-        eventType: "Corporate Event",
-      },
-      {
-        id: "r3",
-        author: "Emily Rodriguez",
-        authorImage: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop",
-        date: "December 2025",
-        rating: 5,
-        comment: "They made our holiday party unforgettable. The Latin jazz set was a highlight. Will definitely book again!",
-        eventType: "Private Dinner",
-      },
-    ],
-    availability: ["Weekends", "Evenings"],
+    rule: "Less than 24 hours before event",
+    description:
+      "No refund. If both parties agree, refunded as IOVIS credits only.",
   },
   {
-    id: "2",
-    name: "Elena Strings Ensemble",
-    slug: "elena-strings-ensemble",
-    genre: "Classical",
-    subGenres: ["Chamber Music", "Contemporary Classical", "Film Scores"],
-    tagline: "Elegant strings for your most cherished moments",
-    bio: "The Elena Strings Ensemble is a versatile chamber group that brings the beauty of classical music to modern celebrations. From Bach to movie soundtracks, we perform with passion and precision. Our ensemble can scale from a duo to a full string orchestra depending on your event needs.",
-    location: "Los Angeles, CA",
-    pricePerHour: 400,
-    rating: 4.95,
-    reviewCount: 189,
-    images: [
-      "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1519683109079-d5f539e1542f?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1564186763535-ebb21ef5277f?w=800&h=600&fit=crop",
-    ],
-    profileImage: "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=400&h=400&fit=crop",
-    isSuperMusician: true,
-    responseTime: "Within 2 hours",
-    languages: ["English", "Italian", "French"],
-    equipment: ["Amplification Available", "Music Stands", "Stage Setup"],
-    eventTypes: ["Wedding", "Corporate Event", "Gala", "Memorial", "Private Dinner"],
-    reviews: [
-      {
-        id: "r4",
-        author: "Michael Torres",
-        authorImage: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop",
-        date: "February 2026",
-        rating: 5,
-        comment: "Elena's ensemble played at our ceremony and cocktail hour. There wasn't a dry eye during the processional. Truly world-class musicians.",
-        eventType: "Wedding",
-      },
-      {
-        id: "r5",
-        author: "Jessica Williams",
-        authorImage: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
-        date: "January 2026",
-        rating: 5,
-        comment: "Absolutely stunning performance at our charity gala. The film score medley was a crowd favorite. Elegant and professional throughout.",
-        eventType: "Gala",
-      },
-    ],
-    availability: ["Weekdays", "Weekends", "Evenings"],
+    rule: "Artist cancels at any time",
+    description: "Deal cancelled, transaction fully reversed.",
   },
   {
-    id: "3",
-    name: "The Voltage",
-    slug: "the-voltage",
-    genre: "Rock",
-    subGenres: ["Classic Rock", "Indie Rock", "Alternative"],
-    tagline: "High-energy rock that fills every venue",
-    bio: "The Voltage is a 5-piece rock band known for electrifying performances that get crowds moving. With a setlist spanning classic rock anthems to modern hits, we bring the energy and professionalism your event deserves. Full production available including sound, lighting, and stage setup.",
-    location: "Austin, TX",
-    pricePerHour: 500,
-    rating: 4.92,
-    reviewCount: 156,
-    images: [
-      "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=800&h=600&fit=crop",
-    ],
-    profileImage: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=400&h=400&fit=crop",
-    isSuperMusician: false,
-    responseTime: "Within 3 hours",
-    languages: ["English"],
-    equipment: ["Full PA System", "Stage Lighting", "Backline", "Wireless Mics", "Fog Machine"],
-    eventTypes: ["Concert", "Festival", "Corporate Event", "Birthday Party", "Bar/Club Night"],
-    reviews: [
-      {
-        id: "r6",
-        author: "Jake Morrison",
-        authorImage: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
-        date: "January 2026",
-        rating: 5,
-        comment: "The Voltage absolutely crushed it at our company's summer party. The energy was insane and they had 500 people dancing all night long.",
-        eventType: "Corporate Event",
-      },
-    ],
-    availability: ["Weekends", "Evenings"],
+    rule: "Artist cancels less than 48 hours before",
+    description:
+      "IOVIS may impose sanctions including rating reduction, temporary suspension, or permanent removal.",
   },
   {
-    id: "4",
-    name: "Sophia Bell",
-    slug: "sophia-bell",
-    genre: "Pop",
-    subGenres: ["Acoustic Pop", "Singer-Songwriter", "Top 40"],
-    tagline: "Soulful vocals for intimate & grand occasions",
-    bio: "Sophia Bell is a versatile vocalist and pianist who brings warmth and emotion to every performance. Whether it's an acoustic set during dinner or a high-energy dance party, Sophia's powerful voice and engaging stage presence create magical moments. Available as a solo act or with her full band.",
-    location: "Nashville, TN",
-    pricePerHour: 275,
-    rating: 4.98,
-    reviewCount: 312,
-    images: [
-      "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1493225255756-d9584f38906b?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1471478331149-c72f17e33c73?w=800&h=600&fit=crop",
-    ],
-    profileImage: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=400&h=400&fit=crop",
-    isSuperMusician: true,
-    responseTime: "Within 30 minutes",
-    languages: ["English", "French"],
-    equipment: ["Keyboard", "PA System", "Wireless Mic"],
-    eventTypes: ["Wedding", "Corporate Event", "Birthday Party", "Private Dinner", "Cocktail Hour"],
-    reviews: [
-      {
-        id: "r7",
-        author: "Amanda Foster",
-        authorImage: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
-        date: "March 2026",
-        rating: 5,
-        comment: "Sophia made our wedding day absolutely perfect. Her voice gave me chills during our first dance. She learned our special song and performed it beautifully.",
-        eventType: "Wedding",
-      },
-      {
-        id: "r8",
-        author: "Robert Kim",
-        authorImage: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop",
-        date: "February 2026",
-        rating: 5,
-        comment: "Booked Sophia for my wife's 40th birthday. She created the most wonderful atmosphere. Professional, talented, and such a lovely person to work with.",
-        eventType: "Birthday Party",
-      },
-    ],
-    availability: ["Weekdays", "Weekends", "Evenings"],
+    rule: "Either party cancels more than 48 hours before",
+    description: "Booking cancelled, full payment cancelled.",
   },
   {
-    id: "5",
-    name: "DJ Pulse",
-    slug: "dj-pulse",
-    genre: "Electronic",
-    subGenres: ["House", "Top 40 Remixes", "Ambient"],
-    tagline: "From chill vibes to peak-hour energy",
-    bio: "DJ Pulse brings over a decade of experience spinning at clubs, festivals, and private events across the country. Known for reading the room and building energy throughout the night, every set is a journey. Full production including sound, lighting, and visual effects available.",
-    location: "Miami, FL",
-    pricePerHour: 325,
-    rating: 4.88,
-    reviewCount: 198,
-    images: [
-      "https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1574391884720-bbc3740c59d1?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1504509546545-e000b4a62425?w=800&h=600&fit=crop",
-    ],
-    profileImage: "https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?w=400&h=400&fit=crop",
-    isSuperMusician: false,
-    responseTime: "Within 2 hours",
-    languages: ["English", "Spanish", "Portuguese"],
-    equipment: ["DJ Controller", "PA System", "LED Lighting", "Fog Machine", "Laser Effects"],
-    eventTypes: ["Wedding", "Corporate Event", "Birthday Party", "Festival", "Bar/Club Night", "Gala"],
-    reviews: [
-      {
-        id: "r9",
-        author: "Lisa Nguyen",
-        authorImage: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=100&h=100&fit=crop",
-        date: "January 2026",
-        rating: 5,
-        comment: "DJ Pulse was the highlight of our New Year's Eve party! The transitions were flawless and the lighting setup transformed our venue.",
-        eventType: "Birthday Party",
-      },
-    ],
-    availability: ["Weekends", "Evenings"],
-  },
-  {
-    id: "6",
-    name: "Alma Fuego",
-    slug: "alma-fuego",
-    genre: "Latin",
-    subGenres: ["Salsa", "Cumbia", "Bachata", "Reggaeton"],
-    tagline: "Bring the heat to your celebration",
-    bio: "Alma Fuego is a 7-piece Latin band that brings the passion and rhythm of Latin America to your event. From romantic boleros to high-energy salsa, our versatile repertoire ensures your guests will be on their feet all night. We specialize in bilingual events and cultural celebrations.",
-    location: "Houston, TX",
-    pricePerHour: 450,
-    rating: 4.94,
-    reviewCount: 167,
-    images: [
-      "https://images.unsplash.com/photo-1504704911898-68304a7d2807?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1496024840928-4c417adf211d?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=800&h=600&fit=crop",
-    ],
-    profileImage: "https://images.unsplash.com/photo-1504704911898-68304a7d2807?w=400&h=400&fit=crop",
-    isSuperMusician: true,
-    responseTime: "Within 1 hour",
-    languages: ["English", "Spanish"],
-    equipment: ["Full PA System", "Percussion Kit", "Wireless Mics", "Stage Lighting"],
-    eventTypes: ["Wedding", "Birthday Party", "Festival", "Corporate Event", "Gala"],
-    reviews: [
-      {
-        id: "r10",
-        author: "Carlos Mendez",
-        authorImage: "https://images.unsplash.com/photo-1463453091185-61582044d556?w=100&h=100&fit=crop",
-        date: "February 2026",
-        rating: 5,
-        comment: "Alma Fuego made our quinceañera absolutely magical! Every single guest was dancing. They even learned a special family song for the occasion.",
-        eventType: "Birthday Party",
-      },
-    ],
-    availability: ["Weekdays", "Weekends", "Evenings"],
-  },
-  {
-    id: "7",
-    name: "Indigo Soul",
-    slug: "indigo-soul",
-    genre: "R&B",
-    subGenres: ["Neo-Soul", "Motown", "Contemporary R&B"],
-    tagline: "Smooth grooves & soulful performances",
-    bio: "Indigo Soul is a 4-piece R&B band that delivers silky smooth performances perfect for upscale events. Drawing from Motown classics to modern neo-soul, we create an atmosphere of warmth and sophistication. Our lead vocalist's captivating range and the band's tight grooves make every event special.",
-    location: "Atlanta, GA",
-    pricePerHour: 375,
-    rating: 4.91,
-    reviewCount: 143,
-    images: [
-      "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1485579149621-3123dd979885?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1501612780327-45045538702b?w=800&h=600&fit=crop",
-    ],
-    profileImage: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=400&fit=crop",
-    isSuperMusician: false,
-    responseTime: "Within 4 hours",
-    languages: ["English"],
-    equipment: ["PA System", "Wireless Mics", "Stage Lighting"],
-    eventTypes: ["Wedding", "Corporate Event", "Private Dinner", "Cocktail Hour", "Gala"],
-    reviews: [
-      {
-        id: "r11",
-        author: "Tanya Brooks",
-        authorImage: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&h=100&fit=crop",
-        date: "December 2025",
-        rating: 5,
-        comment: "Indigo Soul set the perfect mood for our anniversary dinner. Their Motown medley had everyone singing along. Absolutely phenomenal!",
-        eventType: "Private Dinner",
-      },
-    ],
-    availability: ["Weekends", "Evenings"],
-  },
-  {
-    id: "8",
-    name: "Cedar & Pine",
-    slug: "cedar-and-pine",
-    genre: "Folk",
-    subGenres: ["Americana", "Bluegrass", "Indie Folk"],
-    tagline: "Heartfelt folk for rustic & outdoor events",
-    bio: "Cedar & Pine is a folk duo specializing in rustic weddings, garden parties, and intimate gatherings. With acoustic guitar, fiddle, banjo, and rich harmonies, we create a warm and inviting atmosphere that feels like home. Our original music has been featured on indie playlists worldwide.",
-    location: "Portland, OR",
-    pricePerHour: 225,
-    rating: 4.96,
-    reviewCount: 201,
-    images: [
-      "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1462965326201-d02e4f455804?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800&h=600&fit=crop",
-    ],
-    profileImage: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=400&h=400&fit=crop",
-    isSuperMusician: true,
-    responseTime: "Within 1 hour",
-    languages: ["English"],
-    equipment: ["Acoustic Instruments", "Small PA", "Vocal Mics"],
-    eventTypes: ["Wedding", "Private Dinner", "Festival", "Corporate Event", "Cocktail Hour"],
-    reviews: [
-      {
-        id: "r12",
-        author: "Hannah Wright",
-        authorImage: "https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=100&h=100&fit=crop",
-        date: "March 2026",
-        rating: 5,
-        comment: "Cedar & Pine were the perfect choice for our barn wedding. Their music felt so authentic and emotional. Multiple guests asked us for their contact info!",
-        eventType: "Wedding",
-      },
-      {
-        id: "r13",
-        author: "Tom Davies",
-        authorImage: "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
-        date: "January 2026",
-        rating: 5,
-        comment: "We hired them for a garden party fundraiser and they were wonderful. So easy to work with and their music created the most beautiful ambiance.",
-        eventType: "Corporate Event",
-      },
-    ],
-    availability: ["Weekdays", "Weekends"],
-  },
-  {
-    id: "9",
-    name: "Blue Highway",
-    slug: "blue-highway",
-    genre: "Country",
-    subGenres: ["Modern Country", "Country Rock", "Honky Tonk"],
-    tagline: "Country hits & good times guaranteed",
-    bio: "Blue Highway is Nashville's premier country cover band, bringing the biggest country hits from legends to today's chart-toppers. Whether you need a boot-stomping dance party or relaxed country vibes, we deliver with authenticity and a whole lot of fun. Full band with fiddle and pedal steel.",
-    location: "Nashville, TN",
-    pricePerHour: 425,
-    rating: 4.89,
-    reviewCount: 178,
-    images: [
-      "https://images.unsplash.com/photo-1506485338023-6ce5f36692df?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1518972559570-7cc1309f3229?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1508854710579-5cecc3a9ff17?w=800&h=600&fit=crop",
-    ],
-    profileImage: "https://images.unsplash.com/photo-1506485338023-6ce5f36692df?w=400&h=400&fit=crop",
-    isSuperMusician: false,
-    responseTime: "Within 3 hours",
-    languages: ["English"],
-    equipment: ["Full PA System", "Stage Lighting", "Backline", "Pedal Steel", "Fiddle"],
-    eventTypes: ["Wedding", "Festival", "Corporate Event", "Bar/Club Night", "Birthday Party"],
-    reviews: [
-      {
-        id: "r14",
-        author: "Dustin Cole",
-        authorImage: "https://images.unsplash.com/photo-1552058544-f2b08422138a?w=100&h=100&fit=crop",
-        date: "February 2026",
-        rating: 5,
-        comment: "Blue Highway had our entire wedding reception doing line dances. They played for 4 hours straight and the energy never dropped. Best decision we made!",
-        eventType: "Wedding",
-      },
-    ],
-    availability: ["Weekends", "Evenings"],
-  },
-  {
-    id: "10",
-    name: "Vibe Collective",
-    slug: "vibe-collective",
-    genre: "Hip-Hop",
-    subGenres: ["Live Hip-Hop", "Funk-Hop", "Neo-Boom Bap"],
-    tagline: "Live hip-hop with a full band experience",
-    bio: "Vibe Collective reimagines hip-hop classics and modern bangers with a full live band setup. Featuring live drums, bass, keys, a DJ, and two MCs, we bring an unmatched energy that gets every crowd moving. Perfect for events that want something fresh and unforgettable.",
-    location: "Chicago, IL",
-    pricePerHour: 550,
-    rating: 4.93,
-    reviewCount: 112,
-    images: [
-      "https://images.unsplash.com/photo-1547355253-ff0740f6e8c1?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=800&h=600&fit=crop",
-    ],
-    profileImage: "https://images.unsplash.com/photo-1547355253-ff0740f6e8c1?w=400&h=400&fit=crop",
-    isSuperMusician: false,
-    responseTime: "Within 2 hours",
-    languages: ["English"],
-    equipment: ["Full PA System", "DJ Setup", "Stage Lighting", "Wireless Mics", "Backline"],
-    eventTypes: ["Corporate Event", "Festival", "Birthday Party", "Bar/Club Night", "Concert"],
-    reviews: [
-      {
-        id: "r15",
-        author: "Jerome Washington",
-        authorImage: "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=100&h=100&fit=crop",
-        date: "January 2026",
-        rating: 5,
-        comment: "Vibe Collective brought down the house at our product launch party. The live band hip-hop concept is genius. Every single person was vibing. 10/10.",
-        eventType: "Corporate Event",
-      },
-    ],
-    availability: ["Weekends", "Evenings"],
-  },
-  {
-    id: "11",
-    name: "Bayou Brothers",
-    slug: "bayou-brothers",
-    genre: "Blues",
-    subGenres: ["Delta Blues", "Chicago Blues", "Blues Rock"],
-    tagline: "Raw, authentic blues from the heart",
-    bio: "The Bayou Brothers bring the spirit of the Mississippi Delta to every stage. With harmonica, slide guitar, and vocals steeped in tradition, our performances are raw, powerful, and deeply moving. Perfect for venues and events seeking authentic musical experience with soul.",
-    location: "New Orleans, LA",
-    pricePerHour: 300,
-    rating: 4.90,
-    reviewCount: 134,
-    images: [
-      "https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1485579149621-3123dd979885?w=800&h=600&fit=crop",
-    ],
-    profileImage: "https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=400&h=400&fit=crop",
-    isSuperMusician: false,
-    responseTime: "Within 4 hours",
-    languages: ["English", "French Creole"],
-    equipment: ["Amplifiers", "PA System", "Harmonicas", "Slide Guitars"],
-    eventTypes: ["Bar/Club Night", "Festival", "Private Dinner", "Corporate Event", "Concert"],
-    reviews: [
-      {
-        id: "r16",
-        author: "Patricia Landry",
-        authorImage: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop",
-        date: "December 2025",
-        rating: 5,
-        comment: "The Bayou Brothers transported us straight to Bourbon Street. Their authenticity is unmatched. Every note drips with soul.",
-        eventType: "Private Dinner",
-      },
-    ],
-    availability: ["Weekdays", "Weekends", "Evenings"],
-  },
-  {
-    id: "12",
-    name: "Island Breeze",
-    slug: "island-breeze",
-    genre: "Reggae",
-    subGenres: ["Roots Reggae", "Ska", "Tropical"],
-    tagline: "Island vibes for any occasion",
-    bio: "Island Breeze brings the sunshine and positive vibrations of the Caribbean to your event. Our 6-piece band plays authentic reggae, ska, and tropical music that instantly puts everyone in a great mood. Perfect for outdoor events, beach weddings, and any celebration that needs island energy.",
-    location: "San Diego, CA",
-    pricePerHour: 350,
-    rating: 4.87,
-    reviewCount: 145,
-    images: [
-      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1496024840928-4c417adf211d?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1504704911898-68304a7d2807?w=800&h=600&fit=crop",
-    ],
-    profileImage: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=400&h=400&fit=crop",
-    isSuperMusician: false,
-    responseTime: "Within 2 hours",
-    languages: ["English", "Jamaican Patois"],
-    equipment: ["Full PA System", "Percussion", "Wireless Mics", "Steel Drums"],
-    eventTypes: ["Wedding", "Festival", "Birthday Party", "Corporate Event", "Bar/Club Night"],
-    reviews: [
-      {
-        id: "r17",
-        author: "Kai Nakamura",
-        authorImage: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=100&h=100&fit=crop",
-        date: "January 2026",
-        rating: 5,
-        comment: "Island Breeze made our beach wedding feel like a tropical paradise. The steel drums during sunset were absolutely magical. Highly recommend!",
-        eventType: "Wedding",
-      },
-    ],
-    availability: ["Weekdays", "Weekends"],
+    rule: "Artist fails to deliver agreed service",
+    description: "Full payment refunded to booker.",
   },
 ];
-
-export function getMusicianById(id: string): Musician | undefined {
-  return musicians.find((m) => m.id === id);
-}
-
-export function getMusicianBySlug(slug: string): Musician | undefined {
-  return musicians.find((m) => m.slug === slug);
-}
-
-export function searchMusicians(filters: Partial<{
-  query: string;
-  genre: string;
-  location: string;
-  minPrice: number;
-  maxPrice: number;
-  minRating: number;
-  eventType: string;
-}>): Musician[] {
-  return musicians.filter((m) => {
-    if (filters.query) {
-      const q = filters.query.toLowerCase();
-      const matchesQuery =
-        m.name.toLowerCase().includes(q) ||
-        m.genre.toLowerCase().includes(q) ||
-        m.subGenres.some((s) => s.toLowerCase().includes(q)) ||
-        m.tagline.toLowerCase().includes(q) ||
-        m.location.toLowerCase().includes(q);
-      if (!matchesQuery) return false;
-    }
-    if (filters.genre && m.genre !== filters.genre) return false;
-    if (filters.location) {
-      if (!m.location.toLowerCase().includes(filters.location.toLowerCase())) return false;
-    }
-    if (filters.minPrice && m.pricePerHour < filters.minPrice) return false;
-    if (filters.maxPrice && m.pricePerHour > filters.maxPrice) return false;
-    if (filters.minRating && m.rating < filters.minRating) return false;
-    if (filters.eventType) {
-      if (!m.eventTypes.some((e) => e.toLowerCase() === filters.eventType!.toLowerCase())) return false;
-    }
-    return true;
-  });
-}
