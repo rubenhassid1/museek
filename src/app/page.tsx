@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 const bookerSteps = [
@@ -145,6 +147,22 @@ const testimonials = [
 ];
 
 export default function LandingPage() {
+  const router = useRouter();
+  const [genre, setGenre] = useState("");
+  const [location, setLocation] = useState("");
+  const [date, setDate] = useState("");
+  const [maxBudget, setMaxBudget] = useState("");
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    if (genre) params.set("genre", genre);
+    if (location) params.set("location", location);
+    if (date) params.set("date", date);
+    if (maxBudget) params.set("maxBudget", maxBudget);
+    router.push(`/search?${params.toString()}`);
+  };
+
   return (
     <div className="min-h-screen bg-white">
       {/* ── Hero ─────────────────────────────────────────────── */}
@@ -166,24 +184,84 @@ export default function LandingPage() {
               The marketplace for booking live musicians. Discover artists with upfront pricing,
               book instantly, and make every event unforgettable.
             </p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link
-                href="/explore"
-                className="inline-flex items-center rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-indigo-600 shadow-lg transition-all hover:bg-indigo-50 hover:shadow-xl"
-              >
-                Find Musicians
-                <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </Link>
-              <Link
-                href="/signup"
-                className="inline-flex items-center rounded-full border-2 border-white/30 bg-white/10 px-8 py-3.5 text-sm font-semibold text-white backdrop-blur transition-all hover:border-white/50 hover:bg-white/20"
-              >
-                List Your Act &mdash; Free
-              </Link>
-            </div>
           </div>
+
+          {/* ── Airbnb-style Search Bar ─── */}
+          <form
+            onSubmit={handleSearch}
+            className="mx-auto mt-10 w-full max-w-4xl rounded-full border border-white/20 bg-white p-2 shadow-2xl"
+          >
+            <div className="flex flex-col items-center gap-0 sm:flex-row">
+              {/* Genre */}
+              <div className="group relative flex-1 rounded-full px-5 py-3 transition-colors hover:bg-gray-50 sm:border-r sm:border-gray-200">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-800">Genre</label>
+                <select
+                  value={genre}
+                  onChange={(e) => setGenre(e.target.value)}
+                  className="mt-0.5 w-full bg-transparent text-sm text-gray-600 placeholder-gray-400 focus:outline-none"
+                >
+                  <option value="">Any genre</option>
+                  {["Jazz", "Rock", "Classical", "Pop", "R&B", "Electronic", "Country", "Latin", "Hip-Hop", "Folk", "Blues", "Reggae"].map((g) => (
+                    <option key={g} value={g}>{g}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Location */}
+              <div className="group relative flex-1 rounded-full px-5 py-3 transition-colors hover:bg-gray-50 sm:border-r sm:border-gray-200">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-800">Location</label>
+                <input
+                  type="text"
+                  placeholder="City or region"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  className="mt-0.5 w-full bg-transparent text-sm text-gray-900 placeholder-gray-400 focus:outline-none"
+                />
+              </div>
+
+              {/* Date */}
+              <div className="group relative flex-1 rounded-full px-5 py-3 transition-colors hover:bg-gray-50 sm:border-r sm:border-gray-200">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-800">Date</label>
+                <input
+                  type="date"
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="mt-0.5 w-full bg-transparent text-sm text-gray-900 placeholder-gray-400 focus:outline-none"
+                />
+              </div>
+
+              {/* Budget */}
+              <div className="group relative flex-1 rounded-full px-5 py-3 transition-colors hover:bg-gray-50">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-800">Budget</label>
+                <select
+                  value={maxBudget}
+                  onChange={(e) => setMaxBudget(e.target.value)}
+                  className="mt-0.5 w-full bg-transparent text-sm text-gray-600 placeholder-gray-400 focus:outline-none"
+                >
+                  <option value="">Any price</option>
+                  <option value="250">Up to $250</option>
+                  <option value="500">Up to $500</option>
+                  <option value="750">Up to $750</option>
+                  <option value="1000">Up to $1,000</option>
+                  <option value="2000">Up to $2,000</option>
+                </select>
+              </div>
+
+              {/* Search Button */}
+              <button
+                type="submit"
+                className="m-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#4F46E5] text-white shadow-lg transition-all hover:bg-[#4338CA] hover:shadow-xl sm:h-12 sm:w-12"
+              >
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <p className="mx-auto mt-4 text-center text-sm text-indigo-200/70">
+            Upfront pricing &middot; No enquiry needed &middot; Book instantly
+          </p>
         </div>
       </section>
 
