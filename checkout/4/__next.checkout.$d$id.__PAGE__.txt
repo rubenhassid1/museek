@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[72894,["/museek/_next/static/chunks/fdaaf08955a62ee1.js","/museek/_next/static/chunks/f1df0238dcad46d9.js"],"default"]
+3:I[97367,["/museek/_next/static/chunks/ff1a16fafef87110.js","/museek/_next/static/chunks/d2be314c3ece3fbe.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"buildId":"T_JCDTVRsU1Y6klfhRrsI","rsc":["$","$1","c",{"children":[["$","$L2",null,{"id":"4"}],[["$","script","script-0",{"src":"/museek/_next/static/chunks/f1df0238dcad46d9.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null

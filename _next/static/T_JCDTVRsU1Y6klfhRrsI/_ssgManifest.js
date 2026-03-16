@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fartist\u002Fchat\u002F[id]","\u002Fartist\u002Fcommunities\u002F[id]","\u002Fartist\u002Fshows\u002F[id]","\u002Fartists\u002F[id]","\u002Fchat\u002F[id]","\u002Fcheckout\u002F[id]","\u002Fshows\u002F[id]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
